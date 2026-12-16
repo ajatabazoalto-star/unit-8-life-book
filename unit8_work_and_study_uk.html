@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 8 — Work and Study · Life 2nd Edition A1</title>
+<style>
+  :root{
+    --forest:#4a5d23; --forest-dark:#2f3d14; --terracotta:#c1502e; --terracotta-dark:#8a3719;
+    --cream:#f5f1e8; --cream-dark:#e8dfc9; --gold:#d4a574; --gold-dark:#a67c4a;
+    --green-ok:#2d6a4f; --red-bad:#9d2b1f; --ink:#2b2b2b; --muted:#7a7566;
+    --card:#fdfcf8; --shadow:0 8px 24px rgba(74,93,35,0.15);
+    --radius:16px;
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);}
+  body{min-height:100vh;}
+  header.topbar{background:linear-gradient(135deg,var(--forest-dark) 0%, var(--forest) 100%);color:#fff;padding:16px 18px 12px;position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.3);}
+  .topbar-inner{max-width:1150px;margin:0 auto;}
+  .badge{display:inline-block;background:var(--terracotta);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:5px 12px;border-radius:20px;text-transform:uppercase;margin-bottom:8px;}
+  header.topbar h1{margin:0 0 4px;font-size:clamp(18px,3.6vw,26px);}
+  header.topbar p{margin:0 0 12px;color:#d4c9a8;font-size:13px;}
+  nav.phasenav{display:flex;gap:5px;flex-wrap:wrap;}
+  nav.phasenav button{flex:1 1 90px;background:rgba(255,255,255,0.08);border:1px solid rgba(212,165,116,0.3);color:#e8dfc9;padding:7px 5px;border-radius:10px;font-size:10px;font-weight:600;cursor:pointer;transition:.2s;text-align:center;}
+  nav.phasenav button .num{display:block;font-size:9px;font-weight:800;color:var(--gold);letter-spacing:1px;margin-bottom:2px;}
+  nav.phasenav button.active{background:var(--terracotta);border-color:var(--terracotta);color:#fff;}
+  nav.phasenav button:hover:not(.active){background:rgba(212,165,116,0.2);}
+  .progress-outer{height:6px;background:rgba(212,165,116,0.25);border-radius:6px;margin-top:10px;overflow:hidden;}
+  .progress-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--terracotta));transition:width .4s ease;}
+  main{max-width:1150px;margin:0 auto;padding:26px 18px 70px;}
+  .phase{display:none;animation:fadeIn .4s ease;}
+  .phase.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .phase-title{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .phase-title .bar{width:5px;height:26px;background:var(--terracotta);border-radius:3px;}
+  .phase-title h2{margin:0;font-size:clamp(19px,3.2vw,25px);color:var(--forest-dark);}
+  .phase-sub{color:var(--muted);margin:0 0 22px;font-size:14.5px;max-width:760px;}
+  .word-dots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:20px;max-height:180px;overflow-y:auto;padding:4px;}
+  .word-dot{width:30px;height:30px;border-radius:50%;background:var(--cream-dark);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;cursor:pointer;border:2px solid transparent;flex-shrink:0;}
+  .word-dot.active{background:var(--terracotta);color:#fff;border-color:var(--terracotta);}
+  .word-dot.done{background:var(--green-ok);color:#fff;}
+  .word-dot.failed{background:var(--red-bad);color:#fff;}
+  .stepper-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:680px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .step-tags{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;justify-content:center;}
+  .step-tag{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.5px;background:var(--cream);color:var(--muted);}
+  .step-tag.on{background:var(--forest);color:#fff;}
+  .stepper-image{width:220px;height:220px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#f0ebe0,#e8dfc9);border-radius:20px;margin-bottom:14px;overflow:hidden;box-shadow:0 4px 12px rgba(74,93,35,0.12);border:1px solid var(--cream-dark);}
+  .stepper-image svg{width:100%;height:100%;}
+  .stepper-text{font-size:clamp(16px,3vw,24px);font-weight:800;color:var(--forest-dark);margin-bottom:4px;min-height:34px;}
+  .stepper-spanish{font-size:13px;color:var(--terracotta-dark);font-weight:700;margin-bottom:4px;}
+  .stepper-hint{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;}
+  .stepper-controls{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap;justify-content:center;}
+  .nav-btn{background:var(--forest);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px;transition:.15s;}
+  .nav-btn:hover{background:var(--terracotta);}
+  .nav-btn.ghost{background:var(--cream);color:var(--forest-dark);}
+  .nav-btn.ghost:hover{background:var(--cream-dark);}
+  .nav-btn:disabled{opacity:.35;cursor:not-allowed;}
+  .speak-btn{background:var(--terracotta);border:none;color:#fff;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;flex-shrink:0;transition:.15s;}
+  .speak-btn:hover{background:var(--forest);}
+  .speak-btn.big{width:56px;height:56px;font-size:24px;}
+  .mic-btn{width:56px;height:56px;border-radius:50%;background:var(--terracotta);color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 6px 18px rgba(193,80,46,.35);transition:.15s;}
+  .mic-btn:hover{transform:scale(1.06);}
+  .mic-btn.listening{animation:pulseMic 1s infinite;background:var(--terracotta-dark);}
+  .mic-btn.small{width:44px;height:44px;font-size:18px;box-shadow:0 4px 12px rgba(193,80,46,.3);}
+  @keyframes pulseMic{0%{box-shadow:0 0 0 0 rgba(193,80,46,.6);}70%{box-shadow:0 0 0 20px rgba(193,80,46,0);}100%{box-shadow:0 0 0 0 rgba(193,80,46,0);}}
+  .sp-transcript{min-height:22px;font-size:13px;color:var(--muted);font-style:italic;margin:8px 0;}
+  .sp-feedback{font-weight:800;font-size:14px;min-height:22px;}
+  .sp-feedback.ok{color:var(--green-ok);}
+  .sp-feedback.bad{color:var(--red-bad);}
+  .listen-click-panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 20px;text-align:center;max-width:1000px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .lc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+  .lc-round{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.5px;}
+  .lc-score-box{display:flex;gap:14px;align-items:center;background:var(--cream);padding:8px 16px;border-radius:20px;font-size:13px;}
+  .lc-score-box span{font-weight:800;}
+  .lc-score-box .good{color:var(--green-ok);}
+  .lc-score-box .bad{color:var(--red-bad);}
+  .lc-big-speak{width:86px;height:86px;border-radius:50%;background:var(--forest);color:#fff;border:none;font-size:34px;cursor:pointer;box-shadow:0 8px 22px rgba(74,93,35,.35);transition:.15s;margin:8px 0 12px;}
+  .lc-big-speak:hover{transform:scale(1.08);background:var(--terracotta);}
+  .lc-big-speak.pulsing{animation:pulse 1s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(193,80,46,.5);}70%{box-shadow:0 0 0 18px rgba(193,80,46,0);}100%{box-shadow:0 0 0 0 rgba(193,80,46,0);}}
+  .lc-instruction{font-size:15px;color:var(--forest-dark);font-weight:700;margin-bottom:6px;}
+  .lc-subinstruction{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:18px;}
+  .lc-images{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;}
+  .lc-img-card{background:#faf7f0;border:3px solid var(--cream-dark);border-radius:14px;padding:5px;cursor:pointer;transition:.15s;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+  .lc-img-card svg{width:100%;height:100%;}
+  .lc-img-card:hover{border-color:var(--terracotta);transform:scale(1.03);}
+  .lc-img-card.correct{border-color:var(--green-ok);background:#e8f5ee;animation:pop .4s ease;box-shadow:0 0 0 4px rgba(45,106,79,.25);}
+  .lc-img-card.wrong{border-color:var(--red-bad);background:#f8e5e0;animation:shake .4s ease;}
+  @keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+  .lc-feedback{margin-top:16px;font-weight:800;font-size:15px;min-height:26px;}
+  .lc-feedback.ok{color:var(--green-ok);}
+  .lc-feedback.bad{color:var(--red-bad);}
+  .lc-complete{text-align:center;padding:26px 18px;}
+  .lc-complete h3{font-size:22px;margin:0 0 10px;}
+  .lc-complete .score-big{font-size:48px;font-weight:900;color:var(--terracotta);margin:8px 0;}
+  .lc-complete .score-sub{color:var(--muted);font-size:13px;margin-bottom:18px;}
+  .lc-complete.pass h3{color:var(--green-ok);}
+  .lc-complete.fail h3{color:var(--red-bad);}
+  .fb-progress{height:10px;background:var(--cream-dark);border-radius:8px;overflow:hidden;margin-bottom:20px;}
+  .fb-progress-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--green-ok));transition:.4s;}
+  .fb-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;max-width:780px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .fb-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:6px;}
+  .fb-num{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.5px;}
+  .fb-score{font-size:13px;font-weight:800;color:var(--green-ok);}
+  .fb-sentence{font-size:16px;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:16px;}
+  .fb-sentence .gap{display:inline-block;min-width:100px;border-bottom:3px solid var(--gold);text-align:center;color:var(--gold-dark);}
+  .fb-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;}
+  .fb-choice{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:12px;padding:11px;font-weight:700;font-size:13px;cursor:pointer;text-align:center;transition:.15s;}
+  .fb-choice:hover{border-color:var(--terracotta);}
+  .fb-choice.correct{background:#e8f5ee;border-color:var(--green-ok);color:#1c5a3a;animation:pop .3s ease;}
+  .fb-choice.wrong{background:#f8e5e0;border-color:var(--red-bad);color:#8a2318;animation:shake .3s ease;}
+  .fb-feedback{margin-top:14px;font-weight:700;font-size:14px;min-height:20px;}
+  .fb-feedback.ok{color:var(--green-ok);}
+  .fb-feedback.bad{color:var(--red-bad);}
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+  .match-item{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:12px;padding:12px;cursor:pointer;transition:.15s;font-weight:600;font-size:13px;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center;line-height:1.35;}
+  .match-item:hover{border-color:var(--terracotta);}
+  .match-item.selected{background:var(--terracotta);color:#fff;border-color:var(--terracotta);}
+  .match-item.matched{background:#e8f5ee;border-color:var(--green-ok);color:#1c5a3a;cursor:default;}
+  .match-item.wrong-match{background:#f8e5e0;border-color:var(--red-bad);color:#8a2318;animation:shake .3s ease;}
+  .match-item.def-item{font-size:11.5px;font-weight:500;text-align:left;justify-content:flex-start;}
+  .listen-panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 20px;text-align:center;max-width:820px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .listen-count{color:var(--muted);font-size:13px;margin-bottom:6px;font-weight:600;}
+  .context-card{background:var(--cream);border-left:4px solid var(--terracotta);border-radius:8px;padding:10px 14px;margin-bottom:14px;text-align:left;font-size:12.5px;color:var(--forest-dark);font-weight:600;}
+  .context-card strong{color:var(--terracotta-dark);display:block;margin-bottom:3px;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;}
+  .big-speak{width:86px;height:86px;border-radius:50%;background:var(--forest);color:#fff;border:none;font-size:34px;cursor:pointer;box-shadow:0 6px 18px rgba(74,93,35,.35);transition:.15s;margin:6px 0 14px;}
+  .big-speak:hover{transform:scale(1.06);background:var(--terracotta);}
+  .big-speak.pulsing{animation:pulse 1s infinite;}
+  .listen-question{background:var(--cream);border-radius:12px;padding:14px 18px;margin:0 auto 14px;max-width:620px;font-size:15px;font-weight:800;color:var(--forest-dark);text-align:center;line-height:1.4;}
+  .listen-question .q-tag{display:block;font-size:10px;color:var(--terracotta-dark);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;font-weight:800;}
+  .listen-options{display:grid;grid-template-columns:1fr;gap:9px;margin-top:6px;}
+  .listen-opt{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:12px;padding:12px 16px;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:11px;font-weight:600;font-size:13.5px;text-align:left;line-height:1.4;}
+  .listen-opt:hover{border-color:var(--terracotta);background:#f5ede0;}
+  .listen-opt .lo-letter{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;background:var(--forest);color:#fff;border-radius:50%;font-weight:800;font-size:12px;flex-shrink:0;}
+  .listen-opt.correct{background:#e8f5ee;border-color:var(--green-ok);animation:pop .3s ease;}
+  .listen-opt.correct .lo-letter{background:var(--green-ok);}
+  .listen-opt.wrong{background:#f8e5e0;border-color:var(--red-bad);animation:shake .3s ease;}
+  .listen-opt.wrong .lo-letter{background:var(--red-bad);}
+  .listen-footer{margin-top:18px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+  .score-pill{display:inline-flex;gap:8px;align-items:center;background:var(--cream);padding:7px 16px;border-radius:20px;font-weight:700;font-size:12.5px;color:var(--forest-dark);}
+  .sp-wrap{max-width:780px;margin:0 auto;}
+  .sp-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;text-align:center;border:1px solid var(--cream-dark);}
+  .sp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;}
+  .sp-num{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.5px;}
+  .sp-score{font-size:13px;font-weight:800;color:var(--green-ok);}
+  .sp-target{font-size:clamp(15px,2.5vw,20px);font-weight:800;color:var(--forest-dark);margin:12px 0 6px;line-height:1.5;}
+  .sp-hint{color:var(--muted);font-size:12.5px;margin-bottom:14px;}
+  .sp-controls{display:flex;justify-content:center;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap;}
+  .sp-next{margin-top:14px;background:var(--forest);color:#fff;border:none;padding:10px 20px;border-radius:10px;font-weight:700;cursor:pointer;display:none;}
+  .sp-next.show{display:inline-block;}
+  .sp-unsupported{background:#fff6e6;color:#8a6300;border-radius:12px;padding:12px;font-size:12.5px;font-weight:600;margin-top:10px;}
+  .read-panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px;max-width:820px;margin:0 auto;border:1px solid var(--cream-dark);}
+  .read-passage{background:var(--cream);border-left:5px solid var(--terracotta);border-radius:10px;padding:18px 20px;margin-bottom:22px;font-size:14.5px;line-height:1.65;color:var(--ink);}
+  .read-q{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--cream-dark);}
+  .read-q:last-of-type{border-bottom:none;}
+  .read-q-text{font-weight:800;font-size:14.5px;color:var(--forest-dark);margin-bottom:11px;line-height:1.4;}
+  .read-opts{display:grid;gap:7px;}
+  .read-opt{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:10px;padding:10px 13px;cursor:pointer;font-size:13px;font-weight:600;transition:.15s;}
+  .read-opt:hover{border-color:var(--terracotta);background:#f5ede0;}
+  .read-opt.correct{background:#e8f5ee;border-color:var(--green-ok);color:#1c5a3a;}
+  .read-opt.wrong{background:#f8e5e0;border-color:var(--red-bad);color:#8a2318;animation:shake .3s ease;}
+  .read-opt.disabled{pointer-events:none;opacity:0.85;}
+  .read-score-bar{background:var(--cream);padding:11px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13.5px;color:var(--forest-dark);margin-bottom:18px;flex-wrap:wrap;gap:8px;}
+  .read-score-bar .good{color:var(--green-ok);}
+  .read-score-bar .bad{color:var(--red-bad);}
+  .grammar-panel{max-width:780px;margin:0 auto;}
+  .gr-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;border:1px solid var(--cream-dark);margin-bottom:14px;}
+  .gr-q{font-size:15px;font-weight:700;color:var(--ink);line-height:1.6;margin-bottom:14px;}
+  .gr-q .gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--gold);text-align:center;color:var(--gold-dark);padding:0 4px;}
+  .gr-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;}
+  .gr-opt{background:#faf7f0;border:2px solid var(--cream-dark);border-radius:10px;padding:10px;font-weight:700;font-size:13px;cursor:pointer;text-align:center;transition:.15s;}
+  .gr-opt:hover{border-color:var(--terracotta);}
+  .gr-opt.correct{background:#e8f5ee;border-color:var(--green-ok);color:#1c5a3a;}
+  .gr-opt.wrong{background:#f8e5e0;border-color:var(--red-bad);color:#8a2318;animation:shake .3s ease;}
+  .gr-input{width:100%;padding:10px 14px;border:2px solid var(--cream-dark);border-radius:10px;font-size:14px;font-weight:600;font-family:inherit;}
+  .gr-input:focus{outline:none;border-color:var(--terracotta);}
+  .gr-check{background:var(--forest);color:#fff;border:none;padding:9px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px;margin-top:10px;}
+  .gr-check:hover{background:var(--terracotta);}
+  .gr-feedback{margin-top:10px;font-weight:700;font-size:13.5px;min-height:20px;}
+  .gr-feedback.ok{color:var(--green-ok);}
+  .gr-feedback.bad{color:var(--red-bad);}
+  .write-panel{max-width:820px;margin:0 auto;}
+  .write-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;border:1px solid var(--cream-dark);margin-bottom:14px;}
+  .write-prompt{font-size:14.5px;font-weight:700;color:var(--forest-dark);margin-bottom:12px;line-height:1.5;}
+  .write-prompt .w-num{display:inline-block;background:var(--terracotta);color:#fff;width:22px;height:22px;border-radius:50%;text-align:center;font-size:11px;line-height:22px;margin-right:6px;}
+  .word-bank{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;}
+  .word-chip{background:var(--cream);border:2px solid var(--cream-dark);border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;transition:.15s;user-select:none;}
+  .word-chip:hover{border-color:var(--terracotta);}
+  .word-chip.used{opacity:0.35;pointer-events:none;}
+  .word-chip.in-answer{background:var(--forest);color:#fff;border-color:var(--forest);}
+  .answer-line{min-height:44px;background:var(--cream);border:2px dashed var(--cream-dark);border-radius:10px;padding:8px 12px;display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
+  .answer-line .ans-chip{background:var(--forest);color:#fff;border-radius:7px;padding:5px 10px;font-weight:700;font-size:13px;cursor:pointer;}
+  .write-textarea{width:100%;min-height:90px;padding:10px 14px;border:2px solid var(--cream-dark);border-radius:10px;font-size:14px;font-family:inherit;font-weight:600;resize:vertical;}
+  .write-textarea:focus{outline:none;border-color:var(--terracotta);}
+  .write-check{background:var(--forest);color:#fff;border:none;padding:9px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px;margin-top:8px;}
+  .write-check:hover{background:var(--terracotta);}
+  .write-feedback{margin-top:8px;font-weight:700;font-size:13.5px;min-height:20px;}
+  .write-feedback.ok{color:var(--green-ok);}
+  .write-feedback.bad{color:var(--red-bad);}
+  .final-wrap{max-width:750px;margin:0 auto;text-align:center;}
+  .final-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px 22px;border:1px solid var(--cream-dark);}
+  .final-card h3{font-size:22px;color:var(--forest-dark);margin:0 0 4px;}
+  .final-score-big{font-size:58px;font-weight:900;color:var(--terracotta);margin-bottom:4px;}
+  .final-score-sub{color:var(--muted);font-size:13px;margin-bottom:18px;}
+  .final-breakdown{display:flex;flex-direction:column;gap:11px;text-align:left;margin-bottom:18px;}
+  .fb-row{display:flex;align-items:center;gap:12px;}
+  .fb-row .fb-label{width:150px;font-size:12.5px;font-weight:700;color:var(--ink);flex-shrink:0;}
+  .fb-row .fb-bar-outer{flex:1;height:10px;background:var(--cream-dark);border-radius:6px;overflow:hidden;}
+  .fb-row .fb-bar-inner{height:100%;background:linear-gradient(90deg,var(--gold),var(--green-ok));border-radius:6px;}
+  .fb-row .fb-val{width:52px;text-align:right;font-size:12px;font-weight:800;color:var(--muted);}
+  .final-message{background:var(--cream);border-left:5px solid var(--terracotta);border-radius:10px;padding:14px;margin:18px 0;text-align:left;font-size:13.5px;color:var(--forest-dark);font-weight:600;}
+  .final-message.pass{background:#e8f5ee;border-color:var(--green-ok);}
+  .final-message.fail{background:#f8e5e0;border-color:var(--red-bad);}
+  .restart-btn{background:var(--gold);border:none;color:var(--forest-dark);padding:12px 26px;border-radius:10px;font-weight:800;cursor:pointer;font-size:14px;margin-top:10px;}
+  footer.bottom{text-align:center;color:var(--muted);font-size:12px;padding:20px;}
+  footer.bottom span{color:var(--terracotta);font-weight:700;}
+  @media(max-width:700px){
+    .lc-images{grid-template-columns:repeat(2,1fr);}
+    .match-grid{grid-template-columns:1fr;}
+    nav.phasenav{gap:4px;}
+    nav.phasenav button{font-size:9px;padding:6px 4px;}
+    .fb-choices{grid-template-columns:1fr 1fr;}
+    .final-breakdown .fb-row{flex-wrap:wrap;}
+    .fb-row .fb-label{width:100%;}
+    .stepper-image{width:180px;height:180px;}
+    .word-dots{max-height:140px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="badge">Life 2nd Edition · A1 Elementary · Unit 8</span>
+    <h1>Unit 8 — Work and Study</h1>
+    <p>Jobs · Workplaces · School Subjects · Present Simple · Writing · Reading · Speaking</p>
+    <nav class="phasenav" id="phaseNav">
+      <button class="phase-btn active" data-phase="1"><span class="num">SECTION 1</span>Vocabulary</button>
+      <button class="phase-btn" data-phase="2"><span class="num">SECTION 2</span>Match</button>
+      <button class="phase-btn" data-phase="3"><span class="num">SECTION 3</span>Listen &amp; Click</button>
+      <button class="phase-btn" data-phase="4"><span class="num">SECTION 4</span>Listen &amp; Answer</button>
+      <button class="phase-btn" data-phase="5"><span class="num">SECTION 5</span>Fill Blank</button>
+      <button class="phase-btn" data-phase="6"><span class="num">SECTION 6</span>Grammar</button>
+      <button class="phase-btn" data-phase="7"><span class="num">SECTION 7</span>Writing</button>
+      <button class="phase-btn" data-phase="8"><span class="num">SECTION 8</span>Reading</button>
+      <button class="phase-btn" data-phase="9"><span class="num">SECTION 9</span>Speak</button>
+      <button class="phase-btn" data-phase="10"><span class="num">SECTION 10</span>Final</button>
+    </nav>
+    <div class="progress-outer"><div class="progress-inner" id="topProgress"></div></div>
+  </div>
+</header>
+
+<main>
+  <section class="phase active" id="phase1">
+    <div class="phase-title"><span class="bar"></span><h2>Vocabulary — Jobs, Workplaces &amp; Study</h2></div>
+    <p class="phase-sub">20 palabras: trabajos, lugares de trabajo y asignaturas. Escucha, repite y avanza.</p>
+    <div class="word-dots" id="wordDots"></div>
+    <div class="stepper-card">
+      <div class="step-tags">
+        <div class="step-tag" id="tag1">1 · Word</div>
+        <div class="step-tag" id="tag2">2 · Structure</div>
+        <div class="step-tag" id="tag3">3 · Sentence</div>
+      </div>
+      <div class="stepper-image" id="stepImage"></div>
+      <div class="stepper-hint" id="stepHint">STEP 1 — LEARN THE WORD</div>
+      <div class="stepper-text" id="stepText"></div>
+      <div class="stepper-spanish" id="stepSpanish"></div>
+      <div class="stepper-controls">
+        <button class="nav-btn ghost" id="prevStepBtn">← Back</button>
+        <button class="speak-btn" id="stepSpeakBtn">🔊</button>
+        <button class="mic-btn small" id="stepMicBtn">🎙️</button>
+        <button class="nav-btn" id="nextStepBtn">Next →</button>
+      </div>
+      <div class="sp-transcript" id="stepTranscript">&nbsp;</div>
+      <div class="sp-feedback" id="stepFeedback">&nbsp;</div>
+      <div style="margin-top:12px;font-size:12.5px;font-weight:600;color:var(--muted);">
+        ✅ Correct: <span id="wordCorrect">0</span> &nbsp;|&nbsp; ❌ Wrong: <span id="wordWrong">0</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase" id="phase2">
+    <div class="phase-title"><span class="bar"></span><h2>Match the Pair — Word ↔ Definition</h2></div>
+    <p class="phase-sub">Match each work/study word with its English definition.</p>
+    <div class="fb-progress"><div class="fb-progress-inner" id="matchProgress"></div></div>
+    <div id="matchArea"></div>
+  </section>
+
+  <section class="phase" id="phase3">
+    <div class="phase-title"><span class="bar"></span><h2>Listen &amp; Click — Jobs</h2></div>
+    <p class="phase-sub">Listen and click the correct job. 6 rounds. 80% required.</p>
+    <div class="listen-click-panel" id="listenClickPanel"></div>
+  </section>
+
+  <section class="phase" id="phase4">
+    <div class="phase-title"><span class="bar"></span><h2>Listen &amp; Answer — Work &amp; Study</h2></div>
+    <p class="phase-sub">Listen to the statement. Read the question and choose the correct answer. 8 questions.</p>
+    <div class="listen-panel">
+      <div class="listen-count" id="listenCount">Question 1 of 8</div>
+      <div class="context-card" id="listenContext"></div>
+      <button class="big-speak pulsing" id="bigSpeakBtn">🔊</button>
+      <div class="listen-question" id="listenQuestion"></div>
+      <div class="listen-options" id="listenOptions"></div>
+      <div class="listen-footer">
+        <div class="score-pill">✅ Correct: <span id="listenCorrect">0</span> &nbsp;|&nbsp; ❌ Wrong: <span id="listenWrong">0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase" id="phase5">
+    <div class="phase-title"><span class="bar"></span><h2>Fill the Blank — Complete the Sentences</h2></div>
+    <p class="phase-sub">Read each sentence and choose the correct word. 12 items.</p>
+    <div class="fb-wrap">
+      <div class="fb-progress"><div class="fb-progress-inner" id="fbProgress"></div></div>
+      <div id="fbArea"></div>
+    </div>
+  </section>
+
+  <section class="phase" id="phase6">
+    <div class="phase-title"><span class="bar"></span><h2>Grammar — Present Simple (I / you / we / they)</h2></div>
+    <p class="phase-sub">Choose the correct form, complete the questions, and write full questions.</p>
+    <div class="grammar-panel" id="grammarArea"></div>
+  </section>
+
+  <section class="phase" id="phase7">
+    <div class="phase-title"><span class="bar"></span><h2>Writing — Order Words &amp; Write Your Own</h2></div>
+    <p class="phase-sub">1) Order the words to make sentences. 2) Write about you and your family.</p>
+    <div class="write-panel" id="writeArea"></div>
+  </section>
+
+  <section class="phase" id="phase8">
+    <div class="phase-title"><span class="bar"></span><h2>Reading — Maria's Job</h2></div>
+    <p class="phase-sub">Read the passage and answer the questions. 80% required.</p>
+    <div class="read-panel" id="readPanel"></div>
+  </section>
+
+  <section class="phase" id="phase9">
+    <div class="phase-title"><span class="bar"></span><h2>Speech Practice — Pronunciation</h2></div>
+    <p class="phase-sub">Listen and repeat each sentence. Speak clearly.</p>
+    <div class="sp-wrap" id="spArea"></div>
+  </section>
+
+  <section class="phase" id="phase10">
+    <div class="phase-title"><span class="bar"></span><h2>Final Note — Your Score</h2></div>
+    <p class="phase-sub">Minimum 80% to pass Unit 8.</p>
+    <div class="final-wrap" id="finalArea"></div>
+  </section>
+</main>
+
+<footer class="bottom">📚 Life 2nd Edition A1 · Unit 8 · <span>Work and Study</span></footer>
+
+<script>
+// ============================================================
+// SVG ICONS — Jobs & Study
+// ============================================================
+const SKIN = '#f5d0a8';
+const bust = (shirt, accessory, bg='#e8f0f5') => `
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="160" height="160" fill="${bg}"/>
+<ellipse cx="80" cy="72" rx="24" ry="28" fill="${SKIN}" stroke="#1a1a1a" stroke-width="2.5"/>
+<path d="M 36 160 Q 36 108 80 100 Q 124 108 124 160 Z" fill="${shirt}" stroke="#1a1a1a" stroke-width="2.5"/>
+${accessory}
+</svg>`;
+
+const SVG_ICONS = {
+  teacher: bust('#c1502e', `
+    <rect x="6" y="16" width="52" height="36" fill="#2f3d14" stroke="#1a1a1a" stroke-width="2"/>
+    <line x1="14" y1="26" x2="50" y2="26" stroke="#fff" stroke-width="2"/>
+    <line x1="14" y1="34" x2="42" y2="34" stroke="#fff" stroke-width="2"/>
+    <line x1="14" y1="42" x2="46" y2="42" stroke="#fff" stroke-width="2"/>
+    <rect x="100" y="112" width="28" height="20" rx="2" fill="#d4e4f0" stroke="#1a1a1a" stroke-width="2"/>
+    <line x1="104" y1="118" x2="124" y2="118" stroke="#1a1a1a" stroke-width="1.5"/>
+    <line x1="104" y1="124" x2="120" y2="124" stroke="#1a1a1a" stroke-width="1.5"/>
+  `),
+  doctor: bust('#fff', `
+    <path d="M 68 100 Q 68 128 80 128 Q 92 128 92 100" stroke="#2b2b2b" stroke-width="3" fill="none"/>
+    <circle cx="92" cy="128" r="5" fill="#7a7566" stroke="#1a1a1a" stroke-width="1"/>
+    <rect x="76" y="110" width="8" height="18" fill="#c1502e"/>
+    <rect x="71" y="115" width="18" height="8" fill="#c1502e"/>
+  `),
+  nurse: bust('#fff', `
+    <path d="M 58 48 Q 58 32 80 32 Q 102 32 102 48 L 102 56 L 58 56 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+    <rect x="77" y="42" width="6" height="10" fill="#c1502e"/>
+    <rect x="73" y="46" width="14" height="3" fill="#c1502e"/>
+  `),
+  chef: bust('#fff', `
+    <path d="M 52 50 Q 46 24 64 18 Q 70 6 80 6 Q 90 6 96 18 Q 114 24 108 50 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+    <line x1="60" y1="36" x2="100" y2="36" stroke="#d4c9a8" stroke-width="1.5"/>
+  `),
+  farmer: bust('#8a6a3a', `
+    <ellipse cx="80" cy="50" rx="42" ry="9" fill="#d4a574" stroke="#8a3719" stroke-width="2"/>
+    <path d="M 60 50 Q 60 26 80 26 Q 100 26 100 50 Z" fill="#d4a574" stroke="#8a3719" stroke-width="2"/>
+    <line x1="140" y1="55" x2="140" y2="155" stroke="#7a7566" stroke-width="3"/>
+    <line x1="132" y1="55" x2="148" y2="55" stroke="#7a7566" stroke-width="3"/>
+    <line x1="132" y1="55" x2="132" y2="42" stroke="#7a7566" stroke-width="3"/>
+    <line x1="140" y1="55" x2="140" y2="42" stroke="#7a7566" stroke-width="3"/>
+    <line x1="148" y1="55" x2="148" y2="42" stroke="#7a7566" stroke-width="3"/>
+  `),
+  pilot: bust('#1a3a5c', `
+    <path d="M 56 46 Q 56 30 80 30 Q 104 30 104 46 L 104 54 L 56 54 Z" fill="#1a3a5c" stroke="#1a1a1a" stroke-width="2"/>
+    <rect x="56" y="46" width="48" height="6" fill="#0a1a2c"/>
+    <path d="M 80 46 L 80 34" stroke="#d4a574" stroke-width="2"/>
+    <path d="M 60 114 Q 70 104 80 114" stroke="#d4a574" stroke-width="2" fill="none"/>
+    <path d="M 80 114 Q 90 104 100 114" stroke="#d4a574" stroke-width="2" fill="none"/>
+  `),
+  police: bust('#1a3a5c', `
+    <path d="M 56 46 Q 56 30 80 30 Q 104 30 104 46 L 104 54 L 56 54 Z" fill="#0a1a2c" stroke="#1a1a1a" stroke-width="2"/>
+    <rect x="56" y="46" width="48" height="6" fill="#000"/>
+    <path d="M 80 30 L 80 18 L 88 23 L 80 30 Z" fill="#d4a574" stroke="#8a3719" stroke-width="1"/>
+    <circle cx="96" cy="120" r="6" fill="#d4a574" stroke="#8a3719" stroke-width="1.5"/>
+  `),
+  firefighter: bust('#c1502e', `
+    <path d="M 50 54 Q 50 30 80 30 Q 110 30 110 54 L 110 60 L 50 60 Z" fill="#c1502e" stroke="#1a1a1a" stroke-width="2"/>
+    <rect x="50" y="54" width="60" height="6" fill="#8a3719"/>
+    <rect x="76" y="30" width="8" height="24" fill="#d4a574"/>
+  `),
+  waiter: bust('#1a1a1a', `
+    <path d="M 70 106 L 80 113 L 90 106 L 90 120 L 80 113 L 70 120 Z" fill="#fff"/>
+    <ellipse cx="130" cy="112" rx="20" ry="6" fill="#c8c4b8" stroke="#1a1a1a" stroke-width="2"/>
+    <line x1="130" y1="118" x2="130" y2="142" stroke="#1a1a1a" stroke-width="3"/>
+    <circle cx="126" cy="108" r="3" fill="#c1502e"/>
+    <circle cx="134" cy="108" r="3" fill="#2d6a4f"/>
+  `),
+  artist: bust('#d4a574', `
+    <path d="M 54 46 Q 54 30 80 30 Q 106 30 106 46 Q 106 56 80 56 Q 54 56 54 46 Z" fill="#c1502e" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="80" cy="30" r="3" fill="#c1502e"/>
+    <ellipse cx="128" cy="122" rx="22" ry="16" fill="#d4a574" stroke="#8a3719" stroke-width="2"/>
+    <circle cx="120" cy="116" r="3" fill="#c1502e"/>
+    <circle cx="132" cy="116" r="3" fill="#2d6a4f"/>
+    <circle cx="126" cy="128" r="3" fill="#1a3a5c"/>
+    <circle cx="136" cy="124" r="2" fill="#d4e4f0"/>
+  `),
+  musician: bust('#4a5d23', `
+    <path d="M 56 70 Q 56 38 80 38 Q 104 38 104 70" stroke="#1a1a1a" stroke-width="4" fill="none"/>
+    <ellipse cx="56" cy="70" rx="6" ry="10" fill="#1a1a1a"/>
+    <ellipse cx="104" cy="70" rx="6" ry="10" fill="#1a1a1a"/>
+    <ellipse cx="128" cy="130" rx="18" ry="14" fill="#d4a574" stroke="#8a3719" stroke-width="2"/>
+    <rect x="141" y="118" width="6" height="30" fill="#7a7566" stroke="#1a1a1a" stroke-width="1"/>
+    <circle cx="128" cy="130" r="5" fill="#2b2b2b"/>
+  `),
+  engineer: bust('#d4a574', `
+    <path d="M 54 50 Q 54 30 80 30 Q 106 30 106 50 Z" fill="#d4a574" stroke="#8a3719" stroke-width="2"/>
+    <rect x="54" y="48" width="52" height="6" fill="#a67c4a"/>
+    <circle cx="128" cy="126" r="14" fill="none" stroke="#7a7566" stroke-width="4"/>
+    <circle cx="128" cy="126" r="6" fill="#7a7566"/>
+  `),
+  hospital: `
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="160" height="160" fill="#e8f0f5"/>
+<rect x="28" y="48" width="104" height="92" fill="#f5f5f0" stroke="#1a1a1a" stroke-width="2.5"/>
+<rect x="52" y="68" width="56" height="72" fill="#e8e4d8" stroke="#1a1a1a" stroke-width="1.5"/>
+<rect x="72" y="92" width="16" height="48" fill="#c1502e"/>
+<rect x="56" y="80" width="48" height="14" fill="#c1502e"/>
+<rect x="34" y="90" width="14" height="14" fill="#87b8d4"/>
+<rect x="112" y="90" width="14" height="14" fill="#87b8d4"/>
+<rect x="34" y="112" width="14" height="14" fill="#87b8d4"/>
+<rect x="112" y="112" width="14" height="14" fill="#87b8d4"/>
+</svg>`,
+  school: `
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="160" height="160" fill="#e8f0f5"/>
+<rect x="28" y="58" width="104" height="82" fill="#f5f5f0" stroke="#1a1a1a" stroke-width="2.5"/>
+<rect x="58" y="36" width="44" height="22" fill="#e8e4d8" stroke="#1a1a1a" stroke-width="2"/>
+<circle cx="80" cy="47" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="80" y1="47" x2="80" y2="42" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="80" y1="47" x2="84" y2="49" stroke="#1a1a1a" stroke-width="1.5"/>
+<rect x="44" y="80" width="16" height="16" fill="#87b8d4"/>
+<rect x="100" y="80" width="16" height="16" fill="#87b8d4"/>
+<rect x="72" y="104" width="16" height="36" fill="#7a4a2b"/>
+<line x1="28" y1="94" x2="132" y2="94" stroke="#1a1a1a" stroke-width="1"/>
+</svg>`,
+  restaurant: `
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="160" height="160" fill="#f5ede0"/>
+<rect x="28" y="68" width="104" height="72" fill="#f5f5f0" stroke="#1a1a1a" stroke-width="2.5"/>
+<rect x="28" y="68" width="104" height="16" fill="#c1502e"/>
+<rect x="48" y="94" width="20" height="20" fill="#87b8d4"/>
+<rect x="92" y="94" width="20" height="20" fill="#87b8d4"/>
+<rect x="72" y="114" width="16" height="26" fill="#7a4a2b"/>
+<line x1="28" y1="104" x2="132" y2="104" stroke="#1a1a1a" stroke-width="1"/>
+<circle cx="80" cy="54" r="8" fill="#d4a574" stroke="#8a3719" stroke-width="2"/>
+</svg>`,
+  office: `
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="160" height="160" fill="#e8f0f5"/>
+<rect x="28" y="40" width="104" height="100" fill="#87b8d4" stroke="#1a1a1a" stroke-width="2.5"/>
+<line x1="28" y1="40" x2="132" y2="40" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="28" y1="70" x2="132" y2="70" stroke="#1a1a1a" stroke-width="1"/>
+<line x1="28" y1="100" x2="132" y2="100" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="44" y="50" width="22" height="14" fill="#f5f5f0"/>
+<rect x="94" y="50" width="22" height="14" fill="#f5f5f0"/>
+<rect x="44" y="80" width="22" height="14" fill="#f5f5f0"/>
+<rect x="94" y="80" width="22" height="14" fill="#f5f5f0"/>
+<rect x="44" y="110" width="22" height="14" fill="#f5f5f0"/>
+<rect x="94" y="110" width="22" height="14" fill="#f5f5f0"/>
+</svg>`,
+  maths: `
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="160" height="160" fill="#e8f0f5"/>
+<rect x="20" y="30" width="120" height="100" rx="8" fill="#2f3d14" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="48" y="78" font-size="36" font-weight="bold" fill="#d4e4f0" font-family="sans-serif">+</text>
+<text x="80" y="78" font-size="36" font-weight="bold" fill="#d4a574" font-family="sans-serif">−</text>
+<text x="48" y="115" font-size="36" font-weight="bold" fill="#c1502e" font-family="sans-serif">×</text>
+<text x="80" y="115" font-size="36" font-weight="bold" fill="#d4e4f0" font-family="sans-serif">÷</text>
+</svg>`,
+  history: `
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="160" height="160" fill="#f5ede0"/>
+<rect x="30" y="50" width="100" height="70" rx="6" fill="#e8d5b0" stroke="#8a3719" stroke-width="2.5"/>
+<line x1="42" y1="66" x2="118" y2="66" stroke="#8a3719" stroke-width="2"/>
+<line x1="42" y1="80" x2="118" y2="80" stroke="#8a3719" stroke-width="2"/>
+<line x1="42" y1="94" x2="110" y2="94" stroke="#8a3719" stroke-width="2"/>
+<line x1="42" y1="108" x2="100" y2="108" stroke="#8a3719" stroke-width="2"/>
+<circle cx="80" cy="38" r="10" fill="#d4a574" stroke="#8a3719" stroke-width="2"/>
+<line x1="80" y1="28" x2="80" y2="20" stroke="#8a3719" stroke-width="2"/>
+</svg>`,
+  science: `
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="160" height="160" fill="#e8f0f5"/>
+<path d="M 66 36 L 66 68 L 44 130 Q 40 144 54 144 L 106 144 Q 120 144 116 130 L 94 68 L 94 36 Z" fill="#87b8d4" stroke="#1a1a1a" stroke-width="2.5"/>
+<rect x="60" y="30" width="40" height="10" rx="2" fill="#7a7566" stroke="#1a1a1a" stroke-width="1.5"/>
+<circle cx="68" cy="114" r="4" fill="#fff"/>
+<circle cx="90" cy="124" r="4" fill="#fff"/>
+<circle cx="80" cy="102" r="3" fill="#fff"/>
+<circle cx="76" cy="128" r="2.5" fill="#fff"/>
+<path d="M 66 68 Q 80 74 94 68" stroke="#fff" stroke-width="1.5" fill="none" opacity="0.6"/>
+</svg>`,
+  it: `
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="160" height="160" fill="#e8f0f5"/>
+<rect x="34" y="50" width="92" height="60" fill="#2b2b2b" stroke="#1a1a1a" stroke-width="2.5"/>
+<rect x="42" y="58" width="76" height="44" fill="#87b8d4"/>
+<rect x="24" y="110" width="112" height="14" rx="3" fill="#7a7566" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="52" y1="70" x2="108" y2="70" stroke="#fff" stroke-width="2"/>
+<line x1="52" y1="78" x2="96" y2="78" stroke="#fff" stroke-width="2"/>
+<line x1="52" y1="86" x2="102" y2="86" stroke="#fff" stroke-width="2"/>
+<line x1="52" y1="94" x2="88" y2="94" stroke="#fff" stroke-width="2"/>
+</svg>`
+};
+
+// ============================================================
+// VOCABULARY — 20 words
+// ============================================================
+const CORE_WORDS = [
+  { word:'Teacher', spanish:'maestro/a', svg:'teacher', structure:'a teacher', sentence:'She\'s a teacher at a school.' },
+  { word:'Doctor', spanish:'médico/a', svg:'doctor', structure:'a doctor', sentence:'He\'s a doctor at the hospital.' },
+  { word:'Nurse', spanish:'enfermero/a', svg:'nurse', structure:'a nurse', sentence:'She\'s a nurse at the hospital.' },
+  { word:'Engineer', spanish:'ingeniero/a', svg:'engineer', structure:'an engineer', sentence:'He\'s an engineer in an office.' },
+  { word:'Chef', spanish:'cocinero/a', svg:'chef', structure:'a chef', sentence:'She\'s a chef in a restaurant.' },
+  { word:'Waiter', spanish:'camarero/a', svg:'waiter', structure:'a waiter', sentence:'He\'s a waiter in a restaurant.' },
+  { word:'Farmer', spanish:'granjero/a', svg:'farmer', structure:'a farmer', sentence:'He\'s a farmer on a farm.' },
+  { word:'Pilot', spanish:'piloto', svg:'pilot', structure:'a pilot', sentence:'She\'s a pilot at the airport.' },
+  { word:'Police Officer', spanish:'policía', svg:'police', structure:'a police officer', sentence:'He\'s a police officer in the city.' },
+  { word:'Firefighter', spanish:'bombero/a', svg:'firefighter', structure:'a firefighter', sentence:'She\'s a firefighter at the station.' },
+  { word:'Artist', spanish:'artista', svg:'artist', structure:'an artist', sentence:'He\'s an artist in a studio.' },
+  { word:'Musician', spanish:'músico', svg:'musician', structure:'a musician', sentence:'She\'s a musician in a band.' },
+  { word:'Hospital', spanish:'hospital', svg:'hospital', structure:'a hospital', sentence:'She works in a hospital.' },
+  { word:'School', spanish:'escuela', svg:'school', structure:'a school', sentence:'They study at a school.' },
+  { word:'Restaurant', spanish:'restaurante', svg:'restaurant', structure:'a restaurant', sentence:'He works in a restaurant.' },
+  { word:'Office', spanish:'oficina', svg:'office', structure:'an office', sentence:'She works in an office.' },
+  { word:'Maths', spanish:'matemáticas', svg:'maths', structure:'maths', sentence:'We study maths at school.' },
+  { word:'History', spanish:'historia', svg:'history', structure:'history', sentence:'I like history — it\'s about the past.' },
+  { word:'Science', spanish:'ciencias', svg:'science', structure:'science', sentence:'She studies science at school.' },
+  { word:'IT', spanish:'informática', svg:'it', structure:'IT', sentence:'He studies IT at university.' }
+];
+
+// ============================================================
+// MATCH — 10 pairs
+// ============================================================
+const MATCH_PAIRS = [
+  { word: 'Teacher', definition: 'A person who helps students learn at a school' },
+  { word: 'Doctor', definition: 'A person who helps sick people at a hospital' },
+  { word: 'Chef', definition: 'A person who cooks food in a restaurant' },
+  { word: 'Pilot', definition: 'A person who flies planes' },
+  { word: 'Farmer', definition: 'A person who works on a farm' },
+  { word: 'Nurse', definition: 'A person who helps doctors and looks after patients' },
+  { word: 'Engineer', definition: 'A person who designs buildings or machines' },
+  { word: 'Hospital', definition: 'A place where doctors and nurses work' },
+  { word: 'School', definition: 'A place where students study' },
+  { word: 'Restaurant', definition: 'A place where people eat and chefs cook' }
+];
+
+// ============================================================
+// LISTEN & CLICK — 6 rounds
+// ============================================================
+const LISTEN_CLICK_DATA = [
+  { audio: 'She\'s a nurse. She works at a hospital.', correct: 'nurse', options: ['nurse','doctor','chef'] },
+  { audio: 'He\'s a chef. He cooks in a restaurant.', correct: 'chef', options: ['chef','waiter','farmer'] },
+  { audio: 'She\'s a pilot. She flies planes.', correct: 'pilot', options: ['pilot','police','firefighter'] },
+  { audio: 'He\'s a doctor. He helps sick people.', correct: 'doctor', options: ['doctor','nurse','engineer'] },
+  { audio: 'She\'s a teacher. She works at a school.', correct: 'teacher', options: ['teacher','artist','musician'] },
+  { audio: 'He\'s a farmer. He works on a farm.', correct: 'farmer', options: ['farmer','waiter','pilot'] }
+];
+
+// ============================================================
+// LISTEN & ANSWER — 8 questions
+// ============================================================
+const LISTEN_ANSWER_DATA = [
+  { context:'A JOB — Hospital', audio:'She works in a hospital. She helps doctors. She\'s a nurse.', question:'What\'s her job?', options:['Doctor','Nurse','Chef','Teacher'], answerIndex:1 },
+  { context:'A JOB — Restaurant', audio:'He works in a restaurant. He cooks food. He\'s a chef.', question:'What\'s his job?', options:['Waiter','Farmer','Chef','Pilot'], answerIndex:2 },
+  { context:'A JOB — Airport', audio:'She flies planes. She works at an airport. She\'s a pilot.', question:'Where does she work?', options:['At a school','At an airport','At a hospital','At a restaurant'], answerIndex:1 },
+  { context:'A JOB — Farm', audio:'He works on a farm. He grows vegetables. He\'s a farmer.', question:'What does he do?', options:['Cooks food','Grows vegetables','Flies planes','Teaches English'], answerIndex:1 },
+  { context:'A JOB — School', audio:'She teaches English at a school. She\'s a teacher.', question:'What does she teach?', options:['Maths','Science','English','History'], answerIndex:2 },
+  { context:'A JOB — Office', audio:'He works in an office. He designs buildings. He\'s an engineer.', question:'What does he design?', options:['Cars','Buildings','Planes','Computers'], answerIndex:1 },
+  { context:'A JOB — Shop', audio:'She works in a shop. She helps customers. She\'s a sales assistant.', question:'Where does she work?', options:['In a hospital','In a school','In a shop','In an office'], answerIndex:2 },
+  { context:'A JOB — Hospital', audio:'He works at a hospital. He helps sick people. He\'s a doctor.', question:'Who does he help?', options:['Students','Sick people','Customers','Farmers'], answerIndex:1 }
+];
+
+// ============================================================
+// FILL THE BLANK — 12 items
+// ============================================================
+const FILL_BLANK_DATA = [
+  { prefix:'My mother is a', gap:'_____', suffix:'. She works in a hospital.', options:['nurse','chef','farmer','pilot'], answer:'nurse' },
+  { prefix:'He\'s a', gap:'_____', suffix:'. He cooks in a restaurant.', options:['waiter','chef','teacher','doctor'], answer:'chef' },
+  { prefix:'She\'s a', gap:'_____', suffix:'. She teaches at a school.', options:['teacher','nurse','artist','pilot'], answer:'teacher' },
+  { prefix:'I\'m a', gap:'_____', suffix:'. I study at university.', options:['student','doctor','chef','farmer'], answer:'student' },
+  { prefix:'My father is a', gap:'_____', suffix:'. He works on a farm.', options:['farmer','engineer','waiter','pilot'], answer:'farmer' },
+  { prefix:'She\'s a', gap:'_____', suffix:'. She flies planes.', options:['pilot','nurse','teacher','chef'], answer:'pilot' },
+  { prefix:'He\'s an', gap:'_____', suffix:'. He works in an office.', options:['engineer','artist','doctor','actor'], answer:'engineer' },
+  { prefix:'They\'re', gap:'_____', suffix:'. They work in a restaurant.', options:['waiters','teachers','doctors','farmers'], answer:'waiters' },
+  { prefix:'We study', gap:'_____', suffix:'at school.', options:['maths','hospital','restaurant','office'], answer:'maths' },
+  { prefix:'I like', gap:'_____', suffix:'— it\'s about the past.', options:['history','science','IT','maths'], answer:'history' },
+  { prefix:'She works in a', gap:'_____', suffix:'. She\'s a doctor.', options:['hospital','school','restaurant','office'], answer:'hospital' },
+  { prefix:'He works in a', gap:'_____', suffix:'. He\'s a chef.', options:['restaurant','hospital','school','office'], answer:'restaurant' }
+];
+
+// ============================================================
+// GRAMMAR — Present Simple
+// ============================================================
+const GRAMMAR_DATA = [
+  { type:'choice', q:'I <span class="gap">_____</span> in a hospital.', options:['work','works'], answer:'work' },
+  { type:'choice', q:'They <span class="gap">_____</span> English at school.', options:['study','studies'], answer:'study' },
+  { type:'choice', q:'We <span class="gap">_____</span> in London.', options:['live','lives'], answer:'live' },
+  { type:'choice', q:'You <span class="gap">_____</span> at a bank.', options:['work','works'], answer:'work' },
+  { type:'choice', q:'<span class="gap">_____</span> you work in an office?', options:['Do','Does'], answer:'Do' },
+  { type:'choice', q:'<span class="gap">_____</span> they study maths?', options:['Do','Does'], answer:'Do' },
+  { type:'input', q:'Do you like your job? — Yes, I <span class="gap">_____</span>.', answer:'do', hint:'short answer' },
+  { type:'input', q:'Do they work here? — No, they <span class="gap">_____</span>.', answer:'don\'t', hint:'short negative answer' },
+  { type:'input', q:'Write the question: you / work / in a hospital? → <span class="gap">_____</span>', answer:'do you work in a hospital', hint:'question form' },
+  { type:'input', q:'Write the question: they / study / English? → <span class="gap">_____</span>', answer:'do they study english', hint:'question form' }
+];
+
+// ============================================================
+// WRITING — 5 items
+// ============================================================
+const WRITING_DATA = [
+  { type:'order', prompt:'Order the words to make a sentence.', words:['She','works','in','a','hospital'], answer:'She works in a hospital.' },
+  { type:'order', prompt:'Order the words to make a sentence.', words:['We','study','at','school'], answer:'We study at school.' },
+  { type:'order', prompt:'Order the words to make a question.', words:['Do','you','work','in','an','office'], answer:'Do you work in an office?' },
+  { type:'text', prompt:'Complete about you: "I\'m a _____. I work/study in/at _____."', keywords:['i','work','study'], minLen:20, hint:'Write a full sentence about your job or studies.' },
+  { type:'text', prompt:'Write about a family member: "My _____ is a _____. He/She works in/at _____."', keywords:['my','works','is'], minLen:25, hint:'Write a full sentence about a family member\'s job.' }
+];
+
+// ============================================================
+// READING — passage + questions
+// ============================================================
+const READING_PASSAGE = `Maria is a nurse. She works at a big hospital in Madrid. She starts work at 7:00 in the morning and finishes at 3:00 in the afternoon. She helps doctors and looks after sick people. Maria likes her job because she likes helping people. In the evening, she studies English. She wants to work in London one day.`;
+
+const READING_QUESTIONS = [
+  { q:'What\'s Maria\'s job?', options:['Doctor','Teacher','Nurse','Chef'], answerIndex:2 },
+  { q:'Where does she work?', options:['At a school in London','At a hospital in Madrid','At a restaurant in Paris','At an office in Rome'], answerIndex:1 },
+  { q:'When does she start work?', options:['At 6:00','At 7:00','At 8:00','At 9:00'], answerIndex:1 },
+  { q:'Why does she like her job?', options:['Because it\'s easy','Because she likes helping people','Because it\'s near her house','Because she likes cooking'], answerIndex:1 },
+  { q:'What does she study in the evening?', options:['Maths','History','English','Science'], answerIndex:2 }
+];
+
+// ============================================================
+// SPEECH PRACTICE — 8 sentences
+// ============================================================
+const SPEECH_DATA = [
+  'She\'s a nurse at a hospital.',
+  'He\'s a chef in a restaurant.',
+  'I work in an office.',
+  'Do you study English?',
+  'They work at a school.',
+  'She\'s a teacher at a school.',
+  'We study maths and science.',
+  'He\'s an engineer in a big city.'
+];
+
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  phase: 1,
+  // vocabulary
+  wordIdx: 0, step: 1, wordCorrect: 0, wordWrong: 0, wordStatus: [],
+  // match
+  matchDone: 0, matchTotal: MATCH_PAIRS.length, matchCorrect: 0,
+  // listen click
+  lcRound: 0, lcCorrect: 0, lcWrong: 0, lcComplete: false,
+  // listen answer
+  laIdx: 0, laCorrect: 0, laWrong: 0,
+  // fill blank
+  fbIdx: 0, fbCorrect: 0, fbWrong: 0,
+  // grammar
+  grIdx: 0, grCorrect: 0, grWrong: 0,
+  // writing
+  wrIdx: 0, wrCorrect: 0, wrWrong: 0, wrAnswered: [],
+  // reading
+  rdAnswered: 0, rdCorrect: 0, rdWrong: 0,
+  // speech
+  spIdx: 0, spDone: 0, spCorrect: 0,
+  // final
+  scores: {}
+};
+
+// ============================================================
+// SPEECH HELPERS
+// ============================================================
+let cachedUKVoice = null;
+function getUKVoice() {
+  if (!window.speechSynthesis) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices || !voices.length) return cachedUKVoice;
+  const gbVoices = voices.filter(v => {
+    const lang = (v.lang || '').toLowerCase().replace('_', '-');
+    return lang === 'en-gb' || lang.startsWith('en-gb');
+  });
+  const preferred =
+    gbVoices.find(v => /daniel|libby|sonia|ryan|hazel|george|susan|kate|serena|uk english/i.test(v.name)) ||
+    gbVoices[0] ||
+    voices.find(v => /uk english|british/i.test(v.name)) ||
+    voices.find(v => (v.lang || '').toLowerCase().startsWith('en'));
+  if (preferred) cachedUKVoice = preferred;
+  return cachedUKVoice;
+}
+
+function speak(text, rate=0.9) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const runSpeak = () => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    u.rate = rate;
+    const ukVoice = getUKVoice();
+    if (ukVoice) u.voice = ukVoice;
+    window.speechSynthesis.speak(u);
+  };
+  if (window.speechSynthesis.getVoices().length === 0) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      getUKVoice();
+    };
+    setTimeout(runSpeak, 60);
+  } else {
+    runSpeak();
+  }
+}
+
+let recognition = null;
+let isRecognizing = false;
+function initSpeechRecognition() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+  const r = new SR();
+  r.lang = 'en-GB';
+  r.continuous = false;
+  r.interimResults = false;
+  r.maxAlternatives = 5;
+  return r;
+}
+
+function normalize(s) {
+  return (s || '').toLowerCase().replace(/[^a-z0-9\s']/g,'').replace(/\s+/g,' ').trim();
+}
+
+function similarity(a, b) {
+  a = normalize(a); b = normalize(b);
+  if (a === b) return 1;
+  if (!a || !b) return 0;
+  const wordsA = a.split(' '), wordsB = b.split(' ');
+  let match = 0;
+  const used = new Set();
+  wordsA.forEach(w => {
+    for (let i=0;i<wordsB.length;i++) {
+      if (!used.has(i) && wordsB[i] === w) { match++; used.add(i); break; }
+    }
+  });
+  return (2 * match) / (wordsA.length + wordsB.length);
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+document.querySelectorAll('.phase-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = parseInt(btn.dataset.phase);
+    switchPhase(p);
+  });
+});
+
+function switchPhase(p) {
+  state.phase = p;
+  document.querySelectorAll('.phase').forEach(el => el.classList.remove('active'));
+  document.getElementById('phase' + p).classList.add('active');
+  document.querySelectorAll('.phase-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.phase) === p));
+  if (p === 10) renderFinal();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  const scores = computeScores();
+  const pct = Math.min(100, scores.overallPct);
+  document.getElementById('topProgress').style.width = pct + '%';
+}
+
+// ============================================================
+// SECTION 1 — VOCABULARY STEPPER
+// ============================================================
+function initVocab() {
+  state.wordStatus = CORE_WORDS.map(() => null);
+  renderWordDots();
+  renderStep();
+}
+
+function renderWordDots() {
+  const el = document.getElementById('wordDots');
+  el.innerHTML = '';
+  CORE_WORDS.forEach((w, i) => {
+    const d = document.createElement('div');
+    d.className = 'word-dot';
+    d.textContent = i + 1;
+    if (i === state.wordIdx) d.classList.add('active');
+    if (state.wordStatus[i] === 'ok') d.classList.add('done');
+    if (state.wordStatus[i] === 'bad') d.classList.add('failed');
+    d.addEventListener('click', () => {
+      state.wordIdx = i;
+      state.step = 1;
+      renderWordDots();
+      renderStep();
+    });
+    el.appendChild(d);
+  });
+}
+
+function renderStep() {
+  const w = CORE_WORDS[state.wordIdx];
+  document.getElementById('tag1').classList.toggle('on', state.step === 1);
+  document.getElementById('tag2').classList.toggle('on', state.step === 2);
+  document.getElementById('tag3').classList.toggle('on', state.step === 3);
+
+  document.getElementById('stepImage').innerHTML = SVG_ICONS[w.svg] || '';
+
+  const hint = document.getElementById('stepHint');
+  const text = document.getElementById('stepText');
+  const spanish = document.getElementById('stepSpanish');
+
+  if (state.step === 1) {
+    hint.textContent = 'STEP 1 — LEARN THE WORD';
+    text.textContent = w.word;
+    spanish.textContent = w.spanish;
+    speak(w.word);
+  } else if (state.step === 2) {
+    hint.textContent = 'STEP 2 — STRUCTURE';
+    text.textContent = w.structure;
+    spanish.textContent = '';
+    speak(w.structure);
+  } else {
+    hint.textContent = 'STEP 3 — FULL SENTENCE';
+    text.textContent = w.sentence;
+    spanish.textContent = '';
+    speak(w.sentence);
+  }
+
+  document.getElementById('stepTranscript').textContent = '';
+  document.getElementById('stepFeedback').textContent = '';
+  document.getElementById('stepFeedback').className = 'sp-feedback';
+}
+
+document.getElementById('prevStepBtn').addEventListener('click', () => {
+  if (state.step > 1) {
+    state.step--;
+    renderStep();
+  } else if (state.wordIdx > 0) {
+    state.wordIdx--;
+    state.step = 3;
+    renderWordDots();
+    renderStep();
+  }
+});
+
+document.getElementById('nextStepBtn').addEventListener('click', () => {
+  if (state.step < 3) {
+    state.step++;
+    renderStep();
+  } else if (state.wordIdx < CORE_WORDS.length - 1) {
+    state.wordIdx++;
+    state.step = 1;
+    renderWordDots();
+    renderStep();
+  }
+});
+
+document.getElementById('stepSpeakBtn').addEventListener('click', () => {
+  const w = CORE_WORDS[state.wordIdx];
+  if (state.step === 1) speak(w.word);
+  else if (state.step === 2) speak(w.structure);
+  else speak(w.sentence);
+});
+
+document.getElementById('stepMicBtn').addEventListener('click', () => {
+  startStepMic();
+});
+
+function startStepMic() {
+  const btn = document.getElementById('stepMicBtn');
+  const fb = document.getElementById('stepFeedback');
+  const tr = document.getElementById('stepTranscript');
+  const w = CORE_WORDS[state.wordIdx];
+  const target = state.step === 1 ? w.word : state.step === 2 ? w.structure : w.sentence;
+
+  if (recognition && isRecognizing) {
+    try { recognition.abort(); } catch(e) {}
+    isRecognizing = false;
+  }
+  recognition = initSpeechRecognition();
+
+  if (!recognition) {
+    fb.textContent = 'Speech recognition not available in this browser. Use Chrome or Edge.';
+    fb.className = 'sp-feedback bad';
+    return;
+  }
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  btn.classList.add('listening');
+  tr.textContent = 'Listening... Speak now';
+  fb.textContent = '';
+  fb.className = 'sp-feedback';
+
+  recognition.onstart = () => {
+    isRecognizing = true;
+  };
+
+  recognition.onresult = (e) => {
+    const alts = Array.from(e.results[0]).map(r => r.transcript);
+    let bestTranscript = alts[0] || '';
+    let bestSim = 0;
+    alts.forEach(alt => {
+      const s = similarity(alt, target);
+      if (s > bestSim) {
+        bestSim = s;
+        bestTranscript = alt;
+      }
+    });
+    tr.textContent = 'You said: "' + bestTranscript + '"';
+    if (bestSim >= 0.7) {
+      fb.textContent = '✓ Great! Correct.';
+      fb.className = 'sp-feedback ok';
+      state.wordCorrect++;
+      document.getElementById('wordCorrect').textContent = state.wordCorrect;
+      if (state.wordStatus[state.wordIdx] !== 'ok') {
+        state.wordStatus[state.wordIdx] = 'ok';
+        renderWordDots();
+      }
+    } else {
+      fb.textContent = 'Try again. Expected: "' + target + '"';
+      fb.className = 'sp-feedback bad';
+      state.wordWrong++;
+      document.getElementById('wordWrong').textContent = state.wordWrong;
+      state.wordStatus[state.wordIdx] = 'bad';
+      renderWordDots();
+    }
+  };
+
+  recognition.onerror = (e) => {
+    isRecognizing = false;
+    btn.classList.remove('listening');
+    const msgMap = {
+      'not-allowed': 'Microphone permission denied. Allow mic access in your browser.',
+      'no-speech': 'No speech detected. Speak closer to the microphone.',
+      'audio-capture': 'No microphone found on this device.',
+      'network': 'Network error during speech recognition.'
+    };
+    tr.textContent = 'Error: ' + e.error;
+    fb.textContent = msgMap[e.error] || 'Could not hear you. Try again.';
+    fb.className = 'sp-feedback bad';
+  };
+
+  recognition.onend = () => {
+    isRecognizing = false;
+    btn.classList.remove('listening');
+  };
+
+  try {
+    recognition.start();
+  } catch(e) {
+    isRecognizing = false;
+    btn.classList.remove('listening');
+    fb.textContent = 'Could not start microphone. Please try again.';
+    fb.className = 'sp-feedback bad';
+  }
+}
+
+// ============================================================
+// SECTION 2 — MATCH
+// ============================================================
+function initMatch() {
+  renderMatch();
+}
+
+function renderMatch() {
+  const area = document.getElementById('matchArea');
+  area.innerHTML = '';
+  const words = MATCH_PAIRS.map((p, i) => ({ text: p.word, id: i })).sort(() => Math.random() - 0.5);
+  const defs = MATCH_PAIRS.map((p, i) => ({ text: p.definition, id: i })).sort(() => Math.random() - 0.5);
+
+  let selectedWord = null;
+  let matched = new Set();
+
+  const grid = document.createElement('div');
+  grid.className = 'match-grid';
+  const leftCol = document.createElement('div');
+  const rightCol = document.createElement('div');
+  leftCol.style.display = 'flex'; leftCol.style.flexDirection = 'column'; leftCol.style.gap = '10px';
+  rightCol.style.display = 'flex'; rightCol.style.flexDirection = 'column'; rightCol.style.gap = '10px';
+
+  words.forEach(w => {
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.textContent = w.text;
+    el.dataset.id = w.id;
+    el.dataset.side = 'word';
+    el.addEventListener('click', () => {
+      if (matched.has(w.id)) return;
+      document.querySelectorAll('.match-item.selected').forEach(x => x.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedWord = w.id;
+    });
+    leftCol.appendChild(el);
+  });
+
+  defs.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'match-item def-item';
+    el.textContent = d.text;
+    el.dataset.id = d.id;
+    el.dataset.side = 'def';
+    el.addEventListener('click', () => {
+      if (matched.has(d.id)) return;
+      if (selectedWord === null) {
+        el.classList.add('wrong-match');
+        setTimeout(() => el.classList.remove('wrong-match'), 400);
+        return;
+      }
+      if (selectedWord === d.id) {
+        matched.add(d.id);
+        document.querySelectorAll('.match-item').forEach(x => {
+          if (parseInt(x.dataset.id) === d.id) x.classList.add('matched');
+        });
+        state.matchDone++;
+        state.matchCorrect++;
+        updateMatchProgress();
+        selectedWord = null;
+        if (state.matchDone === MATCH_PAIRS.length) {
+          setTimeout(() => {
+            document.getElementById('matchProgress').style.width = '100%';
+            area.innerHTML = '<div class="lc-complete pass"><h3>✓ Matching Complete!</h3><p class="score-sub">All 10 pairs matched.</p></div>';
+          }, 400);
+        }
+      } else {
+        el.classList.add('wrong-match');
+        setTimeout(() => el.classList.remove('wrong-match'), 400);
+        state.matchCorrect = Math.max(0, state.matchCorrect - 0);
+        // don't count as wrong to keep it encouraging
+        document.querySelectorAll('.match-item.selected').forEach(x => x.classList.remove('selected'));
+        selectedWord = null;
+      }
+    });
+    rightCol.appendChild(el);
+  });
+
+  grid.appendChild(leftCol);
+  grid.appendChild(rightCol);
+  area.appendChild(grid);
+
+  updateMatchProgress();
+}
+
+function updateMatchProgress() {
+  const pct = (state.matchDone / state.matchTotal) * 100;
+  document.getElementById('matchProgress').style.width = pct + '%';
+}
+
+// ============================================================
+// SECTION 3 — LISTEN & CLICK
+// ============================================================
+function initListenClick() {
+  state.lcRound = 0;
+  state.lcCorrect = 0;
+  state.lcWrong = 0;
+  state.lcComplete = false;
+  renderListenClick();
+}
+
+function renderListenClick() {
+  const panel = document.getElementById('listenClickPanel');
+
+  if (state.lcComplete) {
+    const pct = Math.round((state.lcCorrect / LISTEN_CLICK_DATA.length) * 100);
+    const pass = pct >= 80;
+    panel.innerHTML = `
+      <div class="lc-complete ${pass ? 'pass' : 'fail'}">
+        <h3>${pass ? '✓ Section Complete!' : 'Keep Practising'}</h3>
+        <div class="score-big">${state.lcCorrect} / ${LISTEN_CLICK_DATA.length}</div>
+        <p class="score-sub">${pct}% correct</p>
+        <button class="nav-btn" onclick="restartListenClick()">↻ Try Again</button>
+      </div>`;
+    return;
+  }
+
+  const round = LISTEN_CLICK_DATA[state.lcRound];
+  const opts = [...round.options].sort(() => Math.random() - 0.5);
+
+  panel.innerHTML = `
+    <div class="lc-header">
+      <div class="lc-round">Round ${state.lcRound + 1} of ${LISTEN_CLICK_DATA.length}</div>
+      <div class="lc-score-box">✅ <span class="good">${state.lcCorrect}</span> &nbsp; ❌ <span class="bad">${state.lcWrong}</span></div>
+    </div>
+    <button class="lc-big-speak pulsing" id="lcSpeak">🔊</button>
+    <div class="lc-instruction">Listen and click the correct job</div>
+    <div class="lc-subinstruction">Click the picture that matches what you hear</div>
+    <div class="lc-images" id="lcImages"></div>
+    <div class="lc-feedback" id="lcFeedback"></div>
+  `;
+
+  document.getElementById('lcSpeak').addEventListener('click', () => {
+    speak(round.audio);
+  });
+  speak(round.audio);
+
+  const imgWrap = document.getElementById('lcImages');
+  opts.forEach(opt => {
+    const card = document.createElement('div');
+    card.className = 'lc-img-card';
+    card.innerHTML = SVG_ICONS[opt] || '';
+    card.addEventListener('click', () => {
+      if (card.dataset.done) return;
+      document.querySelectorAll('.lc-img-card').forEach(c => { c.dataset.done = '1'; });
+      const fb = document.getElementById('lcFeedback');
+      if (opt === round.correct) {
+        card.classList.add('correct');
+        fb.textContent = '✓ Correct!';
+        fb.className = 'lc-feedback ok';
+        state.lcCorrect++;
+      } else {
+        card.classList.add('wrong');
+        fb.textContent = '✗ Not quite. The correct answer is highlighted.';
+        fb.className = 'lc-feedback bad';
+        state.lcWrong++;
+        document.querySelectorAll('.lc-img-card').forEach(c => {
+          if (c.innerHTML.includes('')) {} // noop
+        });
+        // highlight correct
+        const correctCard = [...document.querySelectorAll('.lc-img-card')].find(c => {
+          const allOpts = [...c.parentNode.children];
+          return allOpts.indexOf(c) === opts.indexOf(round.correct);
+        });
+        if (correctCard) correctCard.classList.add('correct');
+      }
+      setTimeout(() => {
+        state.lcRound++;
+        if (state.lcRound >= LISTEN_CLICK_DATA.length) {
+          state.lcComplete = true;
+        }
+        renderListenClick();
+        updateProgress();
+      }, 1400);
+    });
+    imgWrap.appendChild(card);
+  });
+}
+
+window.restartListenClick = function() {
+  initListenClick();
+};
+
+// ============================================================
+// SECTION 4 — LISTEN & ANSWER
+// ============================================================
+function initListenAnswer() {
+  state.laIdx = 0;
+  state.laCorrect = 0;
+  state.laWrong = 0;
+  renderListenAnswer();
+}
+
+function renderListenAnswer() {
+  if (state.laIdx >= LISTEN_ANSWER_DATA.length) {
+    const pct = Math.round((state.laCorrect / LISTEN_ANSWER_DATA.length) * 100);
+    document.querySelector('#phase4 .listen-panel').innerHTML = `
+      <div class="lc-complete ${pct >= 80 ? 'pass' : 'fail'}">
+        <h3>${pct >= 80 ? '✓ Section Complete!' : 'Keep Practising'}</h3>
+        <div class="score-big">${state.laCorrect} / ${LISTEN_ANSWER_DATA.length}</div>
+        <p class="score-sub">${pct}% correct</p>
+        <button class="nav-btn" onclick="restartListenAnswer()">↻ Try Again</button>
+      </div>`;
+    return;
+  }
+
+  const q = LISTEN_ANSWER_DATA[state.laIdx];
+  document.getElementById('listenCount').textContent = `Question ${state.laIdx + 1} of ${LISTEN_ANSWER_DATA.length}`;
+  document.getElementById('listenContext').innerHTML = `<strong>${q.context}</strong>`;
+  document.getElementById('listenQuestion').innerHTML = `<span class="q-tag">Question</span>${q.question}`;
+  document.getElementById('listenCorrect').textContent = state.laCorrect;
+  document.getElementById('listenWrong').textContent = state.laWrong;
+
+  const optsWrap = document.getElementById('listenOptions');
+  optsWrap.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const el = document.createElement('div');
+    el.className = 'listen-opt';
+    el.innerHTML = `<span class="lo-letter">${String.fromCharCode(65 + i)}</span><span>${opt}</span>`;
+    el.addEventListener('click', () => {
+      if (optsWrap.dataset.done) return;
+      optsWrap.dataset.done = '1';
+      if (i === q.answerIndex) {
+        el.classList.add('correct');
+        state.laCorrect++;
+      } else {
+        el.classList.add('wrong');
+        state.laWrong++;
+        optsWrap.children[q.answerIndex].classList.add('correct');
+      }
+      document.getElementById('listenCorrect').textContent = state.laCorrect;
+      document.getElementById('listenWrong').textContent = state.laWrong;
+      setTimeout(() => {
+        state.laIdx++;
+        renderListenAnswer();
+        updateProgress();
+      }, 1400);
+    });
+    optsWrap.appendChild(el);
+  });
+
+  document.getElementById('bigSpeakBtn').addEventListener('click', () => speak(q.audio));
+}
+
+window.restartListenAnswer = function() {
+  state.laIdx = 0; state.laCorrect = 0; state.laWrong = 0;
+  document.querySelector('#phase4 .listen-panel').innerHTML = `
+    <div class="listen-count" id="listenCount">Question 1 of 8</div>
+    <div class="context-card" id="listenContext"></div>
+    <button class="big-speak pulsing" id="bigSpeakBtn">🔊</button>
+    <div class="listen-question" id="listenQuestion"></div>
+    <div class="listen-options" id="listenOptions"></div>
+    <div class="listen-footer">
+      <div class="score-pill">✅ Correct: <span id="listenCorrect">0</span> &nbsp;|&nbsp; ❌ Wrong: <span id="listenWrong">0</span></div>
+    </div>`;
+  document.getElementById('bigSpeakBtn').addEventListener('click', () => {
+    const q = LISTEN_ANSWER_DATA[state.laIdx];
+    if (q) speak(q.audio);
+  });
+  renderListenAnswer();
+};
+
+// ============================================================
+// SECTION 5 — FILL THE BLANK
+// ============================================================
+function initFillBlank() {
+  state.fbIdx = 0;
+  state.fbCorrect = 0;
+  state.fbWrong = 0;
+  renderFillBlank();
+}
+
+function renderFillBlank() {
+  const area = document.getElementById('fbArea');
+
+  if (state.fbIdx >= FILL_BLANK_DATA.length) {
+    const pct = Math.round((state.fbCorrect / FILL_BLANK_DATA.length) * 100);
+    area.innerHTML = `
+      <div class="lc-complete ${pct >= 80 ? 'pass' : 'fail'}">
+        <h3>${pct >= 80 ? '✓ Section Complete!' : 'Keep Practising'}</h3>
+        <div class="score-big">${state.fbCorrect} / ${FILL_BLANK_DATA.length}</div>
+        <p class="score-sub">${pct}% correct</p>
+        <button class="nav-btn" onclick="restartFillBlank()">↻ Try Again</button>
+      </div>`;
+    return;
+  }
+
+  const item = FILL_BLANK_DATA[state.fbIdx];
+  const pct = (state.fbIdx / FILL_BLANK_DATA.length) * 100;
+  document.getElementById('fbProgress').style.width = pct + '%';
+
+  area.innerHTML = `
+    <div class="fb-card">
+      <div class="fb-top">
+        <span class="fb-num">Item ${state.fbIdx + 1} of ${FILL_BLANK_DATA.length}</span>
+        <span class="fb-score">✅ ${state.fbCorrect} &nbsp; ❌ ${state.fbWrong}</span>
+      </div>
+      <div class="fb-sentence">${item.prefix} <span class="gap">${item.gap}</span> ${item.suffix}</div>
+      <div class="fb-choices" id="fbChoices"></div>
+      <div class="fb-feedback" id="fbFeedback"></div>
+    </div>
+  `;
+
+  const choices = [...item.options].sort(() => Math.random() - 0.5);
+  const wrap = document.getElementById('fbChoices');
+  choices.forEach(opt => {
+    const el = document.createElement('div');
+    el.className = 'fb-choice';
+    el.textContent = opt;
+    el.addEventListener('click', () => {
+      if (wrap.dataset.done) return;
+      wrap.dataset.done = '1';
+      const fb = document.getElementById('fbFeedback');
+      if (opt === item.answer) {
+        el.classList.add('correct');
+        fb.textContent = '✓ Correct!';
+        fb.className = 'fb-feedback ok';
+        state.fbCorrect++;
+      } else {
+        el.classList.add('wrong');
+        fb.textContent = '✗ The correct word is "' + item.answer + '".';
+        fb.className = 'fb-feedback bad';
+        state.fbWrong++;
+        [...wrap.children].forEach(c => {
+          if (c.textContent === item.answer) c.classList.add('correct');
+        });
+      }
+      setTimeout(() => {
+        state.fbIdx++;
+        renderFillBlank();
+        updateProgress();
+      }, 1300);
+    });
+    wrap.appendChild(el);
+  });
+}
+
+window.restartFillBlank = function() {
+  initFillBlank();
+};
+
+// ============================================================
+// SECTION 6 — GRAMMAR
+// ============================================================
+function initGrammar() {
+  state.grIdx = 0;
+  state.grCorrect = 0;
+  state.grWrong = 0;
+  renderGrammar();
+}
+
+function renderGrammar() {
+  const area = document.getElementById('grammarArea');
+  area.innerHTML = '';
+
+  GRAMMAR_DATA.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'gr-card';
+    card.innerHTML = `
+      <div class="gr-q">${idx + 1}. ${item.q}</div>
+      <div class="gr-body"></div>
+    `;
+    const body = card.querySelector('.gr-body');
+
+    if (item.type === 'choice') {
+      const opts = document.createElement('div');
+      opts.className = 'gr-opts';
+      item.options.forEach(opt => {
+        const el = document.createElement('div');
+        el.className = 'gr-opt';
+        el.textContent = opt;
+        el.addEventListener('click', () => {
+          if (opts.dataset.done) return;
+          opts.dataset.done = '1';
+          const fb = card.querySelector('.gr-feedback') || document.createElement('div');
+          fb.className = 'gr-feedback';
+          if (opt === item.answer) {
+            el.classList.add('correct');
+            fb.textContent = '✓ Correct!';
+            fb.classList.add('ok');
+            state.grCorrect++;
+          } else {
+            el.classList.add('wrong');
+            fb.textContent = '✗ Answer: ' + item.answer;
+            fb.classList.add('bad');
+            state.grWrong++;
+            [...opts.children].forEach(c => { if (c.textContent === item.answer) c.classList.add('correct'); });
+          }
+          if (!card.querySelector('.gr-feedback')) body.appendChild(fb);
+        });
+        opts.appendChild(el);
+      });
+      body.appendChild(opts);
+    } else {
+      const input = document.createElement('input');
+      input.className = 'gr-input';
+      input.placeholder = item.hint || 'Type your answer...';
+      const check = document.createElement('button');
+      check.className = 'gr-check';
+      check.textContent = 'Check';
+      const fb = document.createElement('div');
+      fb.className = 'gr-feedback';
+      check.addEventListener('click', () => {
+        if (input.dataset.done) return;
+        const sim = similarity(input.value, item.answer);
+        input.dataset.done = '1';
+        if (sim >= 0.7) {
+          fb.textContent = '✓ Correct!';
+          fb.classList.add('ok');
+          state.grCorrect++;
+          input.style.borderColor = 'var(--green-ok)';
+        } else {
+          fb.textContent = '✗ Answer: ' + item.answer;
+          fb.classList.add('bad');
+          state.grWrong++;
+          input.style.borderColor = 'var(--red-bad)';
+        }
+      });
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') check.click(); });
+      body.appendChild(input);
+      body.appendChild(check);
+      body.appendChild(fb);
+    }
+
+    area.appendChild(card);
+  });
+
+  const total = document.createElement('div');
+  total.style.cssText = 'text-align:center;margin-top:12px;font-weight:700;font-size:13.5px;color:var(--forest-dark);';
+  total.textContent = 'Total: ✅ ' + state.grCorrect + ' &nbsp; ❌ ' + state.grWrong;
+  area.appendChild(total);
+}
+
+window.restartGrammar = function() {
+  initGrammar();
+};
+
+// ============================================================
+// SECTION 7 — WRITING
+// ============================================================
+function initWriting() {
+  state.wrIdx = 0;
+  state.wrCorrect = 0;
+  state.wrWrong = 0;
+  renderWriting();
+}
+
+function renderWriting() {
+  const area = document.getElementById('writeArea');
+  area.innerHTML = '';
+
+  WRITING_DATA.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'write-card';
+    card.innerHTML = `<div class="write-prompt"><span class="w-num">${idx + 1}</span>${item.prompt}</div>`;
+
+    if (item.type === 'order') {
+      const bank = document.createElement('div');
+      bank.className = 'word-bank';
+      const answerLine = document.createElement('div');
+      answerLine.className = 'answer-line';
+      answerLine.innerHTML = '<span style="color:var(--muted);font-size:12px;font-weight:600;">Click words in order...</span>';
+      const checkBtn = document.createElement('button');
+      checkBtn.className = 'write-check';
+      checkBtn.textContent = 'Check';
+      const fb = document.createElement('div');
+      fb.className = 'write-feedback';
+
+      let selected = [];
+      const shuffled = [...item.words].sort(() => Math.random() - 0.5);
+
+      function refresh() {
+        bank.innerHTML = '';
+        shuffled.forEach(w => {
+          const chip = document.createElement('div');
+          chip.className = 'word-chip';
+          chip.textContent = w;
+          const count = selected.filter(s => s === w).length;
+          const totalCount = shuffled.filter(s => s === w).length;
+          if (count >= totalCount) chip.classList.add('used');
+          chip.addEventListener('click', () => {
+            if (chip.classList.contains('used')) return;
+            selected.push(w);
+            refresh();
+          });
+          bank.appendChild(chip);
+        });
+
+        answerLine.innerHTML = '';
+        if (selected.length === 0) {
+          answerLine.innerHTML = '<span style="color:var(--muted);font-size:12px;font-weight:600;">Click words in order...</span>';
+        } else {
+          selected.forEach((w, i) => {
+            const chip = document.createElement('div');
+            chip.className = 'ans-chip';
+            chip.textContent = w;
+            chip.addEventListener('click', () => {
+              selected.splice(i, 1);
+              refresh();
+            });
+            answerLine.appendChild(chip);
+          });
+        }
+        checkBtn.disabled = selected.length !== shuffled.length;
+      }
+
+      refresh();
+      checkBtn.addEventListener('click', () => {
+        if (checkBtn.dataset.done) return;
+        checkBtn.dataset.done = '1';
+        const userAns = selected.join(' ');
+        const sim = similarity(userAns, item.answer);
+        if (sim >= 0.8) {
+          fb.textContent = '✓ Correct!';
+          fb.classList.add('ok');
+          state.wrCorrect++;
+        } else {
+          fb.textContent = '✗ Correct answer: "' + item.answer + '"';
+          fb.classList.add('bad');
+          state.wrWrong++;
+        }
+      });
+
+      card.appendChild(bank);
+      card.appendChild(answerLine);
+      card.appendChild(checkBtn);
+      card.appendChild(fb);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.className = 'write-textarea';
+      ta.placeholder = item.hint || 'Write here...';
+      const check = document.createElement('button');
+      check.className = 'write-check';
+      check.textContent = 'Check';
+      const fb = document.createElement('div');
+      fb.className = 'write-feedback';
+      check.addEventListener('click', () => {
+        if (check.dataset.done) return;
+        const val = normalize(ta.value);
+        if (val.length < item.minLen) {
+          fb.textContent = '✗ Too short. Write a full sentence.';
+          fb.classList.add('bad');
+          return;
+        }
+        check.dataset.done = '1';
+        const hits = item.keywords.filter(k => val.includes(k.toLowerCase()));
+        if (hits.length >= 2) {
+          fb.textContent = '✓ Good! Well written.';
+          fb.classList.add('ok');
+          state.wrCorrect++;
+        } else {
+          fb.textContent = '✗ Try to use the words: ' + item.keywords.join(', ');
+          fb.classList.add('bad');
+          state.wrWrong++;
+        }
+      });
+      card.appendChild(ta);
+      card.appendChild(check);
+      card.appendChild(fb);
+    }
+
+    area.appendChild(card);
+  });
+
+  const total = document.createElement('div');
+  total.style.cssText = 'text-align:center;margin-top:12px;font-weight:700;font-size:13.5px;color:var(--forest-dark);';
+  total.textContent = 'Total: ✅ ' + state.wrCorrect + ' &nbsp; ❌ ' + state.wrWrong;
+  area.appendChild(total);
+}
+
+// ============================================================
+// SECTION 8 — READING
+// ============================================================
+function initReading() {
+  const panel = document.getElementById('readPanel');
+  panel.innerHTML = `
+    <div class="read-score-bar">
+      <span>Reading Comprehension</span>
+      <span>✅ <span class="good" id="rdCorrect">0</span> &nbsp; ❌ <span class="bad" id="rdWrong">0</span></span>
+    </div>
+    <div class="read-passage">${READING_PASSAGE}</div>
+    <div id="rdQuestions"></div>
+  `;
+
+  state.rdAnswered = 0;
+  state.rdCorrect = 0;
+  state.rdWrong = 0;
+
+  const qWrap = document.getElementById('rdQuestions');
+  READING_QUESTIONS.forEach((q, qi) => {
+    const el = document.createElement('div');
+    el.className = 'read-q';
+    el.innerHTML = `<div class="read-q-text">${qi + 1}. ${q.q}</div>`;
+    const opts = document.createElement('div');
+    opts.className = 'read-opts';
+    q.options.forEach((opt, oi) => {
+      const o = document.createElement('div');
+      o.className = 'read-opt';
+      o.textContent = opt;
+      o.addEventListener('click', () => {
+        if (opts.dataset.done) return;
+        opts.dataset.done = '1';
+        if (oi === q.answerIndex) {
+          o.classList.add('correct');
+          state.rdCorrect++;
+        } else {
+          o.classList.add('wrong');
+          state.rdWrong++;
+          opts.children[q.answerIndex].classList.add('correct');
+        }
+        state.rdAnswered++;
+        document.getElementById('rdCorrect').textContent = state.rdCorrect;
+        document.getElementById('rdWrong').textContent = state.rdWrong;
+        [...opts.children].forEach(c => c.classList.add('disabled'));
+        updateProgress();
+      });
+      opts.appendChild(o);
+    });
+    el.appendChild(opts);
+    qWrap.appendChild(el);
+  });
+}
+
+// ============================================================
+// SECTION 9 — SPEECH
+// ============================================================
+function initSpeech() {
+  state.spIdx = 0;
+  state.spDone = 0;
+  state.spCorrect = 0;
+  renderSpeech();
+}
+
+function renderSpeech() {
+  const area = document.getElementById('spArea');
+
+  if (state.spIdx >= SPEECH_DATA.length) {
+    const pct = Math.round((state.spCorrect / SPEECH_DATA.length) * 100);
+    area.innerHTML = `
+      <div class="sp-card lc-complete ${pct >= 60 ? 'pass' : 'fail'}">
+        <h3>${pct >= 60 ? '✓ Speaking Practice Done!' : 'Keep Practising'}</h3>
+        <div class="score-big">${state.spCorrect} / ${SPEECH_DATA.length}</div>
+        <p class="score-sub">${pct}% correct</p>
+        <button class="nav-btn" onclick="restartSpeech()">↻ Try Again</button>
+      </div>`;
+    return;
+  }
+
+  const target = SPEECH_DATA[state.spIdx];
+  area.innerHTML = `
+    <div class="sp-card">
+      <div class="sp-top">
+        <span class="sp-num">Sentence ${state.spIdx + 1} of ${SPEECH_DATA.length}</span>
+        <span class="sp-score">✅ ${state.spCorrect}</span>
+      </div>
+      <div class="sp-target">${target}</div>
+      <div class="sp-hint">Listen and repeat the sentence</div>
+      <div class="sp-controls">
+        <button class="speak-btn big" id="spListen">🔊</button>
+        <button class="mic-btn" id="spMic">🎙️</button>
+      </div>
+      <div class="sp-transcript" id="spTranscript">&nbsp;</div>
+      <div class="sp-feedback" id="spFeedback">&nbsp;</div>
+      <button class="sp-next" id="spNext">Next →</button>
+    </div>
+  `;
+
+  document.getElementById('spListen').addEventListener('click', () => speak(target));
+  document.getElementById('spMic').addEventListener('click', () => startSpeechMic(target));
+
+  document.getElementById('spNext').addEventListener('click', () => {
+    state.spIdx++;
+    renderSpeech();
+    updateProgress();
+  });
+}
+
+function startSpeechMic(target) {
+  const mic = document.getElementById('spMic');
+  const tr = document.getElementById('spTranscript');
+  const fb = document.getElementById('spFeedback');
+  const next = document.getElementById('spNext');
+
+  if (recognition && isRecognizing) {
+    try { recognition.abort(); } catch(e) {}
+    isRecognizing = false;
+  }
+  recognition = initSpeechRecognition();
+
+  if (!recognition) {
+    fb.textContent = 'Speech recognition not available in this browser. Use Chrome or Edge.';
+    fb.className = 'sp-feedback bad';
+    next.classList.add('show');
+    return;
+  }
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  mic.classList.add('listening');
+  tr.textContent = 'Listening... Speak now';
+  fb.textContent = '';
+  fb.className = 'sp-feedback';
+
+  recognition.onstart = () => {
+    isRecognizing = true;
+  };
+
+  recognition.onresult = (e) => {
+    const alts = Array.from(e.results[0]).map(r => r.transcript);
+    let bestTranscript = alts[0] || '';
+    let bestSim = 0;
+    alts.forEach(alt => {
+      const s = similarity(alt, target);
+      if (s > bestSim) {
+        bestSim = s;
+        bestTranscript = alt;
+      }
+    });
+    tr.textContent = 'You said: "' + bestTranscript + '"';
+    if (bestSim >= 0.7) {
+      fb.textContent = '✓ Great pronunciation!';
+      fb.className = 'sp-feedback ok';
+      state.spCorrect++;
+      document.querySelector('.sp-score').textContent = '✅ ' + state.spCorrect;
+    } else {
+      fb.textContent = 'Try again. Listen and repeat carefully.';
+      fb.className = 'sp-feedback bad';
+    }
+    next.classList.add('show');
+  };
+
+  recognition.onerror = (e) => {
+    isRecognizing = false;
+    mic.classList.remove('listening');
+    const msgMap = {
+      'not-allowed': 'Microphone permission denied. Allow mic access in your browser.',
+      'no-speech': 'No speech detected. Speak closer to the microphone.',
+      'audio-capture': 'No microphone found on this device.',
+      'network': 'Network error during speech recognition.'
+    };
+    tr.textContent = 'Error: ' + e.error;
+    fb.textContent = msgMap[e.error] || 'Could not hear you. Try again.';
+    fb.className = 'sp-feedback bad';
+    next.classList.add('show');
+  };
+
+  recognition.onend = () => {
+    isRecognizing = false;
+    mic.classList.remove('listening');
+  };
+
+  try {
+    recognition.start();
+  } catch(e) {
+    isRecognizing = false;
+    mic.classList.remove('listening');
+    fb.textContent = 'Could not start microphone. Please try again.';
+    fb.className = 'sp-feedback bad';
+    next.classList.add('show');
+  }
+}
+
+window.restartSpeech = function() {
+  initSpeech();
+};
+
+// ============================================================
+// SCORES & FINAL
+// ============================================================
+function computeScores() {
+  const vocabTotal = CORE_WORDS.length;
+  const vocabScored = state.wordCorrect + state.wordWrong;
+
+  const matchPct = state.matchTotal ? (state.matchDone / state.matchTotal) * 100 : 0;
+
+  const lcPct = LISTEN_CLICK_DATA.length ? (state.lcCorrect / LISTEN_CLICK_DATA.length) * 100 : 0;
+  const laPct = LISTEN_ANSWER_DATA.length ? (state.laCorrect / LISTEN_ANSWER_DATA.length) * 100 : 0;
+  const fbPct = FILL_BLANK_DATA.length ? (state.fbCorrect / FILL_BLANK_DATA.length) * 100 : 0;
+  const grTotal = GRAMMAR_DATA.length;
+  const grPct = grTotal ? ((state.grCorrect) / grTotal) * 100 : 0;
+  const wrTotal = WRITING_DATA.length;
+  const wrPct = wrTotal ? (state.wrCorrect / wrTotal) * 100 : 0;
+  const rdTotal = READING_QUESTIONS.length;
+  const rdPct = rdTotal ? (state.rdCorrect / rdTotal) * 100 : 0;
+  const spTotal = SPEECH_DATA.length;
+  const spPct = spTotal ? (state.spCorrect / spTotal) * 100 : 0;
+
+  // vocabulary score: use correct / (correct + wrong), min 0
+  const vocabPct = vocabScored > 0 ? Math.min(100, (state.wordCorrect / vocabScored) * 100) : 0;
+
+  const sections = [
+    { name: 'Vocabulary', pct: vocabPct, weight: 1 },
+    { name: 'Matching', pct: matchPct, weight: 1 },
+    { name: 'Listen & Click', pct: lcPct, weight: 1 },
+    { name: 'Listen & Answer', pct: laPct, weight: 1 },
+    { name: 'Fill Blank', pct: fbPct, weight: 1 },
+    { name: 'Grammar', pct: grPct, weight: 1 },
+    { name: 'Writing', pct: wrPct, weight: 1 },
+    { name: 'Reading', pct: rdPct, weight: 1 },
+    { name: 'Speaking', pct: spPct, weight: 1 }
+  ];
+
+  const totalWeight = sections.reduce((s, x) => s + x.weight, 0);
+  const overallPct = sections.reduce((s, x) => s + x.pct * x.weight, 0) / totalWeight;
+
+  return { sections, overallPct };
+}
+
+function renderFinal() {
+  const scores = computeScores();
+  const overall = Math.round(scores.overallPct);
+  const pass = overall >= 80;
+
+  const area = document.getElementById('finalArea');
+  area.innerHTML = `
+    <div class="final-card">
+      <h3>Unit 8 — Work and Study</h3>
+      <div class="final-score-big">${overall}%</div>
+      <div class="final-score-sub">${pass ? 'Minimum 80% reached — Well done!' : 'Minimum 80% required to pass'}</div>
+      <div class="final-breakdown">
+        ${scores.sections.map(s => `
+          <div class="fb-row">
+            <div class="fb-label">${s.name}</div>
+            <div class="fb-bar-outer"><div class="fb-bar-inner" style="width:${Math.round(s.pct)}%"></div></div>
+            <div class="fb-val">${Math.round(s.pct)}%</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="final-message ${pass ? 'pass' : 'fail'}">
+        ${pass
+          ? '✓ Excellent work! You have completed Unit 8 successfully. Keep practising your speaking and writing every day.'
+          : 'Keep going! Review the sections with lower scores and try again. Focus on your weaker areas and use the audio buttons to listen and repeat.'}
+      </div>
+      <button class="restart-btn" onclick="restartAll()">↻ Restart Unit 8</button>
+    </div>
+  `;
+}
+
+window.restartAll = function() {
+  state.wordIdx = 0; state.step = 1; state.wordCorrect = 0; state.wordWrong = 0;
+  state.matchDone = 0; state.matchCorrect = 0;
+  state.lcRound = 0; state.lcCorrect = 0; state.lcWrong = 0; state.lcComplete = false;
+  state.laIdx = 0; state.laCorrect = 0; state.laWrong = 0;
+  state.fbIdx = 0; state.fbCorrect = 0; state.fbWrong = 0;
+  state.grIdx = 0; state.grCorrect = 0; state.grWrong = 0;
+  state.wrIdx = 0; state.wrCorrect = 0; state.wrWrong = 0;
+  state.rdAnswered = 0; state.rdCorrect = 0; state.rdWrong = 0;
+  state.spIdx = 0; state.spDone = 0; state.spCorrect = 0;
+
+  initVocab();
+  initMatch();
+  initListenClick();
+  // reset listen answer panel
+  document.querySelector('#phase4 .listen-panel').innerHTML = `
+    <div class="listen-count" id="listenCount">Question 1 of 8</div>
+    <div class="context-card" id="listenContext"></div>
+    <button class="big-speak pulsing" id="bigSpeakBtn">🔊</button>
+    <div class="listen-question" id="listenQuestion"></div>
+    <div class="listen-options" id="listenOptions"></div>
+    <div class="listen-footer">
+      <div class="score-pill">✅ Correct: <span id="listenCorrect">0</span> &nbsp;|&nbsp; ❌ Wrong: <span id="listenWrong">0</span></div>
+    </div>`;
+  document.getElementById('bigSpeakBtn').addEventListener('click', () => {
+    const q = LISTEN_ANSWER_DATA[state.laIdx];
+    if (q) speak(q.audio);
+  });
+  renderListenAnswer();
+  initFillBlank();
+  initGrammar();
+  initWriting();
+  initReading();
+  initSpeech();
+  switchPhase(1);
+  updateProgress();
+};
+
+// ============================================================
+// INIT ALL
+// ============================================================
+recognition = initSpeechRecognition();
+
+initVocab();
+initMatch();
+initListenClick();
+
+// custom init for listen answer to re-bind button
+document.getElementById('bigSpeakBtn').addEventListener('click', () => {
+  const q = LISTEN_ANSWER_DATA[state.laIdx];
+  if (q) speak(q.audio);
+});
+
+initListenAnswer();
+initFillBlank();
+initGrammar();
+initWriting();
+initReading();
+initSpeech();
+updateProgress();
+
+// preload UK voices
+if (window.speechSynthesis) {
+  getUKVoice();
+  window.speechSynthesis.onvoiceschanged = () => {
+    getUKVoice();
+  };
+}
+</script>
+</body>
+</html>
